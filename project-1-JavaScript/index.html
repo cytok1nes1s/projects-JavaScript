@@ -1,0 +1,226 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="./css/style.css">
+    <link rel="icon" type="image/svg+xml" href="./icons/favicon/favicon-logo.svg">
+    <link rel="icon" type="image/png" href="./icons/favicon/favicon-logo.png">
+    <title>StudyLog</title>
+</head>
+<body>
+
+    <!-- Набор иконок - невидимый контейнер -->
+
+    <svg class="absolute size-0" aria-hidden="true">
+        <symbol id="i-search" viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></symbol>
+        <symbol id="i-calendar" viewBox="0 0 24 24"><rect x="3.5" y="5" width="17" height="15" rx="3"/><path d="M3.5 10h17M8 3v4M16 3v4"/></symbol>
+        <symbol id="i-clock" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.5"/><path d="M12 7.5V12l3 2"/></symbol>
+        <symbol id="i-timer" viewBox="0 0 24 24"><circle cx="12" cy="13" r="7.5"/><path d="M12 9v4l2 1.5M9.5 3h5"/></symbol>
+        <symbol id="i-dots" viewBox="0 0 24 24"><g fill="currentColor" stroke="none"><circle cx="12" cy="5" r="1.7"/><circle cx="12" cy="12" r="1.7"/><circle cx="12" cy="19" r="1.7"/></g></symbol>
+        <symbol id="i-x" viewBox="0 0 24 24"><path d="M7 7l10 10M17 7L7 17"/></symbol>
+        <symbol id="i-plus" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></symbol>
+        <symbol id="i-pencil" viewBox="0 0 24 24"><path d="M4 20h4L19 9a2.1 2.1 0 0 0-3-3L5 17z"/><path d="M14.5 7.5l3 3"/></symbol>
+        <symbol id="i-trash" viewBox="0 0 24 24"><path d="M4 7h16M9 7V4.5h6V7M6.5 7l1 13h9l1-13M10 11v6M14 11v6"/></symbol>
+    </svg>
+
+    <!-- Хедер - логотип и подпись -->
+
+    <header class="mx-auto flex max-w-480 items-center gap-3.5 px-20 pt-10 pb-8.5">
+        <div class="grid size-14.5 place-items-center rounded-2xl bg-brand">
+            <img src="./icons/main-icons/logo.svg" alt="" class="size-9.5">
+        </div>
+        <div>
+            <p class="text-brand-name text-ink-strong">StudyLog</p>
+            <p class="mt-0.5 text-[13px] text-muted">Ищите материалы проще и быстрее</p>
+        </div>
+    </header>
+
+    <!-- Основной контейнер - разделение колонок -->
+
+    <main class="mx-auto grid max-w-480 grid-cols-[1fr_2fr] items-start gap-12 px-20 pb-20">
+
+        <!-- Секция 1: Новая заметка -->
+
+        <section id="new-note" class="mt-18" aria-labelledby="new-note-title">
+            <form id="note-form" class="card px-7 pt-7.5 pb-8">
+                <h2 id="new-note-title" class="text-h2 text-ink-strong">Новая заметка</h2>
+                <p class="mt-1 mb-7.5 text-muted">Заполните поля и сохраните. Пустые поля можно пропустить.</p>
+
+                <div class="grid grid-cols-2 gap-x-6 gap-y-7.5">
+                    <div>
+                        <label for="note-date" class="form-label">Дата</label>
+                        <div class="field">
+                            <svg class="icon size-4.5"><use href="#i-calendar"/></svg>
+                            <input id="note-date" name="date" type="text" class="field-input" placeholder="ДД.ММ.ГГГГ">
+                        </div>
+                    </div>
+                    <div>
+                        <label for="note-time" class="form-label">Время</label>
+                        <div class="field">
+                            <svg class="icon size-4.5"><use href="#i-clock"/></svg>
+                            <input id="note-time" name="time" type="text" class="field-input" placeholder="11:48–12:46">
+                        </div>
+                    </div>
+
+                    <div>
+                        <label for="note-plan" class="form-label">По плану</label>
+                        <div class="field"><input id="note-plan" name="plan" type="text" class="field-input" placeholder="Что собирались сделать"></div>
+                    </div>
+                    <div>
+                        <label for="note-fact" class="form-label">По факту</label>
+                        <div class="field"><input id="note-fact" name="fact" type="text" class="field-input" placeholder="Что получилось"></div>
+                    </div>
+
+                    <div>
+                        <label for="note-stuck" class="form-label">Застрял</label>
+                        <div class="field"><input id="note-stuck" name="stuck" type="text" class="field-input" placeholder="Где возникла трудность"></div>
+                    </div>
+                    <div>
+                        <label for="note-next" class="form-label">Дальше</label>
+                        <div class="field"><input id="note-next" name="next" type="text" class="field-input" placeholder="Следующий шаг"></div>
+                    </div>
+
+                    <!-- Теги: Сверху уже добавленные (крестик удаляет), ниже поле для нового тега.
+                         Кнопка «+» скрыта атрибутом hidden, JS показывает её, когда в поле есть текст -->
+                    <div>
+                        <label for="tag-lang" class="form-label">Язык программирования</label>
+                        <ul id="lang-tags" class="mb-2.5 flex flex-wrap gap-2">
+                            <li class="chip pr-2.5 focusable-tag">
+                                JavaScript
+                                <button type="button" aria-label="Удалить тег JavaScript"><svg class="icon size-3.75 text-muted"><use href="#i-x"/></svg></button>
+                            </li>
+                        </ul>
+                        <div class="field">
+                            <input id="tag-lang" type="text" class="field-input" placeholder="Добавить язык">
+                            <button type="button" id="add-lang-tag" hidden aria-label="Добавить тег" class="-mr-2.75 ml-auto grid size-8.5 shrink-0 place-items-center rounded-full bg-brand text-brand-ink">
+                                <svg class="icon size-4.5"><use href="#i-plus"/></svg>
+                            </button>
+                        </div>
+                    </div>
+                    <div>
+                        <label for="tag-type" class="form-label">Тип записи</label>
+                        <ul id="type-tags" class="mb-2.5 flex flex-wrap gap-2">
+                            <li class="chip pr-2.5">
+                                Рабочий проект
+                                <button type="button" aria-label="Удалить тег Рабочий проект"><svg class="icon size-3.75 text-muted"><use href="#i-x"/></svg></button>
+                            </li>
+                        </ul>
+                        <div class="field">
+                            <input id="tag-type" type="text" class="field-input" placeholder="Добавить тег">
+                            <button type="button" id="add-type-tag" hidden aria-label="Добавить тег" class="-mr-2.75 ml-auto grid size-8.5 shrink-0 place-items-center rounded-full bg-brand text-brand-ink">
+                                <svg class="icon size-4.5"><use href="#i-plus"/></svg>
+                            </button>
+                        </div>
+                    </div>
+
+                    <div class="col-span-2">
+                        <label for="note-lesson" class="form-label">Урок: javascript.info</label>
+                        <div class="field"><input id="note-lesson" name="lesson" type="text" class="field-input" placeholder="Номер и название урока"></div>
+                    </div>
+                    <div class="col-span-2">
+                        <label for="note-theory" class="form-label">Теория</label>
+                        <div class="field"><textarea id="note-theory" name="theory" rows="1" class="field-input resize-none" placeholder="Текст теоретической заметки"></textarea></div>
+                    </div>
+                    <div class="col-span-2">
+                        <label for="note-trap" class="form-label">Ловушка дня</label>
+                        <div class="field"><textarea id="note-trap" name="trap" rows="1" class="field-input resize-none" placeholder="Описание ошибки или неожиданного поведения"></textarea></div>
+                    </div>
+                </div>
+
+                <div class="mt-9 flex gap-3">
+                    <button type="submit" class="btn-primary h-12 px-7 text-btn-md">Сохранить заметку</button>
+                    <button type="reset" class="btn-secondary h-12 px-6.5 text-btn-md">Очистить</button>
+                </div>
+            </form>
+        </section>
+
+        <!-- Секция 2: Поиск и результаты -->
+
+        <section id="search-area" aria-labelledby="page-title">
+            <h1 id="page-title" class="mb-6.5 text-center text-h1 text-ink-strong">Журнал учёбы</h1>
+
+            <form id="search-form" role="search" class="flex gap-3">
+                <label class="flex h-13.5 flex-1 items-center gap-3 rounded-full bg-chip px-5 text-hint
+                transition-colors duration-300 ease-in-out delay-50 not-focus-within:hover:bg-[#DCDDE4] focus-within:bg-[#D5D6DE] group focusable-input">
+
+                    <svg class="icon size-4.5 transition-colors ease-linear duration-300 group-hover:text-[#6F7483] group-focus-within:text-[#6F7483]"><use href="#i-search"/></svg>
+
+                    <input id="search" name="query" type="search" class="w-full text-base text-ink outline-0 placeholder:text-hint duration-300 group-focus-within:placeholder:text-[#6F7483]" placeholder="Найдите нужную заметку за пару секунд">
+                </label>
+                <button type="submit" class="btn-primary h-13.5 px-7.5 text-btn-lg">Найти</button>
+            </form>
+
+            <div class="card mt-4.5 px-7 py-6">
+                <h2 class="mb-3.5 text-h3 text-ink-strong">Недавно искали</h2>
+                <ul id="recent-list" class="flex flex-wrap gap-2">
+                    <li><button type="button" class="chip">Замыкания</button></li>
+                    <li><button type="button" class="chip">Урок 11</button></li>
+                    <li><button type="button" class="chip">hero</button></li>
+                    <li><button type="button" class="chip">javascript</button></li>
+                </ul>
+            </div>
+
+            <div class="mt-7 mb-3 flex items-center justify-between">
+                <h2 id="results-count" class="text-h3 text-ink-strong">Найдено: 1</h2>
+                <ul class="flex gap-1">
+                    <li class="chip">Рабочий проект</li>
+                    <li class="chip">JavaScript</li>
+                </ul>
+            </div>
+
+            <!-- Контейнер результатов: сюда JS будет добавлять карточки. Ниже один пример карточки -->
+            <div id="results">
+                <article class="card px-7 py-6">
+                    <div class="mb-4 flex items-center gap-2.5">
+                        <span class="chip"><svg class="icon size-4.5"><use href="#i-calendar"/></svg>08.11.2026</span>
+                        <span class="chip"><svg class="icon size-4.5"><use href="#i-clock"/></svg>11:48–12:46 • 14:10–15:18</span>
+                        <span class="chip"><svg class="icon size-4.5"><use href="#i-timer"/></svg>126 мин</span>
+
+                        <!-- Меню заметки: relative нужен, чтобы выпадающее меню (absolute) отсчитывалось от этой кнопки.
+                             Меню скрыто атрибутом hidden. Чтобы сравнить с макетом, временно удалите hidden -->
+                        <div class="relative ml-auto">
+                            <button type="button" id="note-menu-button" aria-haspopup="menu" aria-label="Меню заметки" class="grid size-8.5 place-items-center rounded-full bg-field text-ink">
+                                <svg class="icon size-4.5"><use href="#i-dots"/></svg>
+                            </button>
+                            <div id="note-menu" hidden class="absolute top-10 right-0 z-10 w-53.5 rounded-2xl bg-white p-1.5 shadow-pop">
+                                <button type="button" class="flex h-10.5 w-full items-center gap-3 rounded-[10px] px-3.5 text-left hover:bg-field">
+                                    <svg class="icon size-4.5"><use href="#i-pencil"/></svg>Редактировать
+                                </button>
+                                <button type="button" class="flex h-10.5 w-full items-center gap-3 rounded-[10px] px-3.5 text-left text-danger hover:bg-field">
+                                    <svg class="icon size-4.5"><use href="#i-trash"/></svg>Удалить
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+
+                    <dl>
+                        <div class="flex gap-4 py-1.25"><dt class="w-26 shrink-0 text-muted">По плану</dt><dd>Секция hero</dd></div>
+                        <div class="flex gap-4 py-1.25"><dt class="w-26 shrink-0 text-muted">По факту</dt><dd>Сделана часть: отступы, картинка, частично применение шрифтов.</dd></div>
+                        <div class="flex gap-4 py-1.25"><dt class="w-26 shrink-0 text-muted">Застрял</dt><dd>На межбуквенном интервале. Необходимо проверить через DevTools.</dd></div>
+                        <div class="flex gap-4 py-1.25"><dt class="w-26 shrink-0 text-muted">Дальше</dt><dd>Исправить межбуквенный интервал и приступить к стилизации текста.</dd></div>
+                    </dl>
+
+                    <div class="mt-3.5 flex gap-8 border-t border-line pt-4">
+                        <div class="flex-1">
+                            <p class="mb-0.75 text-label text-muted">Урок: javascript.info</p>
+                            <p class="font-medium text-ink-strong">1.1 Введение</p>
+                        </div>
+                        <div class="flex-1">
+                            <p class="mb-0.75 text-label text-muted">Теория</p>
+                            <p>Текст теоретической заметки…</p>
+                        </div>
+                    </div>
+
+                    <div class="mt-4 border-t border-line pt-4">
+                        <p class="mb-0.75 text-label text-muted">Ловушка дня</p>
+                        <p>Описание ошибки или неожиданного поведения</p>
+                    </div>
+                </article>
+            </div>
+        </section>
+    </main>
+
+    <script src="./js/script.js"></script>
+</body>
+</html>

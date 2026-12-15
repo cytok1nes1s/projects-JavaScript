@@ -1,0 +1,126 @@
+@import "tailwindcss";
+
+@font-face {
+    font-family: "Yandex Sans Text";
+    src: url("../fonts/YandexSansText-Regular.woff2") format("woff2"),
+         url("../fonts/YandexSansText-Regular.woff") format("woff");
+    font-weight: 400;
+    font-style: normal;
+    font-display: swap;
+}
+
+@font-face {
+    font-family: "Yandex Sans Text";
+    src: url("../fonts/YandexSansText-Medium.woff2") format("woff2"),
+         url("../fonts/YandexSansText-Medium.woff") format("woff");
+    font-weight: 500;
+    font-style: normal;
+    font-display: swap;
+}
+
+@theme {
+    /* Шрифт */
+
+    --font-yandex: "Yandex Sans Text", sans-serif;
+
+    /* Цвета */
+
+    --color-page: #f4f4f7;          /* фон страницы */
+    --color-ink: #2b2e3a;           /* основной текст */
+    --color-ink-strong: #1f2230;    /* заголовки */
+    --color-ink-soft: #4a4e5c;      /* текст в тегах и в кнопке «Очистить» */
+    --color-muted: #8a8f9c;         /* подписи и подсказки */
+    --color-hint: #7d8290;          /* подсказка в строке поиска */  
+    --color-chip: #e5e6ec;          /* строка поиска и теги */
+    --color-field: #f0f0f4;         /* поля формы */ 
+    --color-line: #ececf1;          /* разделители */
+    --color-brand: #ffd43b;         /* жёлтый акцент */
+    --color-brand-ink: #2b2620;     /* текст на жёлтом */
+    --color-danger: #c24a40;        /* пункт «Удалить» */
+
+    /* Тени */
+
+    --shadow-card: 0 6px 26px rgba(30, 32, 48, 0.06), 0 1px 3px rgba(30, 32, 48, 0.04);
+    --shadow-pop: 0 10px 32px rgba(30, 32, 48, 0.14), 0 1px 3px rgba(30, 32, 48, 0.06);
+}
+
+/* Базовые стили страницы */
+
+@layer base {
+    body {
+        @apply bg-page font-yandex text-[15px] leading-[1.45] text-ink;
+    }
+}
+
+/* Стили текста (цвет не входит, его задаём отдельным классом) */
+
+@utility text-brand-name {
+    @apply text-lg font-medium leading-tight;
+}
+
+@utility text-h1 {
+    @apply text-[32px] font-medium leading-[1.45];
+}
+
+@utility text-h2 {
+    @apply text-2xl font-medium leading-[1.45];
+}
+
+@utility text-h3 {
+    @apply text-[17px] font-medium;
+}
+
+@utility text-label {
+    @apply text-[13.5px];
+}
+
+@utility text-btn-lg {
+    @apply text-lg font-medium;
+}
+
+@utility text-btn-md {
+    @apply text-[17px] font-medium;
+}
+
+/* Повторяющиеся элементы: описываем один раз, чтобы не копировать длинные цепочки классов */
+
+@utility card {
+    @apply rounded-3xl bg-white shadow-card;
+}
+
+@utility chip {
+    @apply inline-flex h-8.5 items-center gap-2 rounded-full bg-chip px-3.5 text-sm text-ink-soft;
+}
+
+/* Поле формы: рамка-обёртка, внутри лежит field-input. Подсветка при фокусе на любом вложенном элементе */
+
+@utility field {
+    @apply flex h-12.5 w-full items-center gap-2.5 rounded-xl bg-field px-5 text-ink focus-within:ring-2 focus-within:ring-brand;
+}
+
+@utility field-input {
+    @apply w-full bg-transparent outline-none placeholder:text-muted;
+}
+
+@utility form-label {
+    @apply mb-2.25 block text-[13.5px] text-muted;
+}
+
+@utility btn-primary {
+    @apply flex items-center justify-center rounded-full bg-brand text-brand-ink transition hover:brightness-95;
+}
+
+@utility btn-secondary {
+    @apply flex items-center justify-center rounded-full bg-field text-ink-soft transition hover:brightness-95;
+}
+
+/* Иконки: общие свойства линии. Размер задаём классом size-*, цвет классом text-* */
+
+@utility icon {
+    fill: none;
+    stroke: currentColor;
+    stroke-width: 1.7;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+    flex-shrink: 0;
+}
