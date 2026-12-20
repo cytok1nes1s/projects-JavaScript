@@ -1,3 +1,4 @@
+
 @import "tailwindcss";
 
 @font-face {
@@ -18,25 +19,61 @@
     font-display: swap;
 }
 
+@font-face {
+    font-family: "SN Pro";
+    src: url("../fonts/SNPro-Regular.ttf") format("truetype");
+    font-weight: 400;
+    font-style: normal;
+    font-display: swap;
+}
+
+@font-face {
+    font-family: "SN Pro";
+    src: url("../fonts/SNPro-Medium.ttf") format("truetype");
+    font-weight: 500;
+    font-style: normal;
+    font-display: swap;
+}
+
 @theme {
-    /* Шрифт */
+    /* Шрифты (оставляем предпочтительный) */
 
     --font-yandex: "Yandex Sans Text", sans-serif;
+    --font-sn-pro: "SN Pro", sans-serif;
 
     /* Цвета */
+
+    /* Основные цвета */
 
     --color-page: #f4f4f7;          /* фон страницы */
     --color-ink: #2b2e3a;           /* основной текст */
     --color-ink-strong: #1f2230;    /* заголовки */
-    --color-ink-soft: #4a4e5c;      /* текст в тегах и в кнопке «Очистить» */
-    --color-muted: #8a8f9c;         /* подписи и подсказки */
-    --color-hint: #7d8290;          /* подсказка в строке поиска */  
-    --color-chip: #e5e6ec;          /* строка поиска и теги */
-    --color-field: #f0f0f4;         /* поля формы */ 
-    --color-line: #ececf1;          /* разделители */
-    --color-brand: #ffd43b;         /* жёлтый акцент */
+    --color-brand-light: #ffdc55;   /* светлый жёлтый акцент */
+    --color-brand: #ffd43b;         /* основной жёлтый акцент */
+    --color-brand-dark: #f0bd18;    /* тёмный жёлтый акцент */ 
     --color-brand-ink: #2b2620;     /* текст на жёлтом */
+
+    /* Текст и подписи */
+
+    --color-ink-soft: #4a4e5c;      /* второстепенный текст */
+    --color-ink-stronger: #363946;  /* текст тегов при наведении и нажатии */
+    --color-muted: #8a8f9c;         /* подписи и подсказки */
+    --color-hint: #7d8290;          /* подсказка в строке поиска */
     --color-danger: #c24a40;        /* пункт «Удалить» */
+
+    /* Поверхности и элементы */
+
+    --color-chip: #e5e6ec;          /* строка поиска и теги */
+    --color-field: #f0f0f4;         /* поля формы */
+    --color-line: #ececf1;          /* разделители */
+
+    /* Состояния взаимодействия */
+
+    --color-chip-hover: #D5D6DE;    /* наведение и фокус на тегах, фокус строки поиска */
+    --color-chip-hover-soft: #DCDDE4; /* наведение на строку поиска без фокуса */
+    --color-icon-hover: #6F7483;    /* цвет иконки и подсказки при наведении */
+    --color-control-hover: #C5C7D1; /* наведение и фокус на кнопке очистки */
+    --color-control-active: #A5A8B5; /* нажатие на кнопку очистки */
 
     /* Тени */
 
@@ -48,7 +85,7 @@
 
 @layer base {
     body {
-        @apply bg-page font-yandex text-[15px] leading-[1.45] text-ink;
+        @apply bg-page font-sn-pro text-[15px] leading-[1.45] text-ink;
     }
 }
 
@@ -71,7 +108,7 @@
 }
 
 @utility text-label {
-    @apply text-[13.5px];
+    @apply text-[13.5px] font-normal;
 }
 
 @utility text-btn-lg {
@@ -89,29 +126,29 @@
 }
 
 @utility chip {
-    @apply inline-flex h-8.5 items-center gap-2 rounded-full bg-chip px-3.5 text-sm text-ink-soft;
+    @apply inline-flex h-8.5 items-center gap-2 rounded-full bg-chip px-3.5 text-sm font-normal text-ink-soft;
 }
 
 /* Поле формы: рамка-обёртка, внутри лежит field-input. Подсветка при фокусе на любом вложенном элементе */
 
 @utility field {
-    @apply flex h-12.5 w-full items-center gap-2.5 rounded-xl bg-field px-5 text-ink focus-within:ring-2 focus-within:ring-brand;
+    @apply flex h-12.5 w-full items-center gap-2.5 rounded-xl bg-field px-5 text-ink font-normal focus-within:ring-2 focus-within:ring-brand;
 }
 
 @utility field-input {
-    @apply w-full bg-transparent outline-none placeholder:text-muted;
+    @apply w-full bg-transparent font-normal outline-none placeholder:text-muted;
 }
 
 @utility form-label {
-    @apply mb-2.25 block text-[13.5px] text-muted;
+    @apply mb-2.25 block text-[13.5px] font-normal text-muted;
 }
 
 @utility btn-primary {
-    @apply flex items-center justify-center rounded-full bg-brand text-brand-ink transition hover:brightness-95;
+    @apply flex items-center justify-center rounded-full bg-brand text-brand-ink font-medium transition;
 }
 
 @utility btn-secondary {
-    @apply flex items-center justify-center rounded-full bg-field text-ink-soft transition hover:brightness-95;
+    @apply flex items-center justify-center rounded-full bg-field text-ink-soft font-medium transition hover:brightness-95;
 }
 
 /* Иконки: общие свойства линии. Размер задаём классом size-*, цвет классом text-* */
