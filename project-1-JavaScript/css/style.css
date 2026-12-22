@@ -8,7 +8,7 @@
       "Segoe UI Symbol", "Noto Color Emoji";
     --font-mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono",
       "Courier New", monospace;
-    --color-red-500: oklch(63.7% 0.237 25.331);
+    --color-red-400: oklch(70.4% 0.191 22.216);
     --color-white: #fff;
     --spacing: 0.25rem;
     --text-sm: 0.875rem;
@@ -37,6 +37,7 @@
     --color-brand-light: #ffdc55;
     --color-brand: #ffd43b;
     --color-brand-dark: #f0bd18;
+    --color-brand-disabled: #e8d18a;
     --color-brand-ink: #2b2620;
     --color-ink-soft: #4a4e5c;
     --color-ink-stronger: #363946;
@@ -492,46 +493,16 @@
   .border-collapse {
     border-collapse: collapse;
   }
-  .scale-10 {
-    --tw-scale-x: 10%;
-    --tw-scale-y: 10%;
-    --tw-scale-z: 10%;
-    scale: var(--tw-scale-x) var(--tw-scale-y);
-  }
-  .scale-40 {
-    --tw-scale-x: 40%;
-    --tw-scale-y: 40%;
-    --tw-scale-z: 40%;
-    scale: var(--tw-scale-x) var(--tw-scale-y);
-  }
-  .scale-90 {
-    --tw-scale-x: 90%;
-    --tw-scale-y: 90%;
-    --tw-scale-z: 90%;
-    scale: var(--tw-scale-x) var(--tw-scale-y);
-  }
   .scale-97 {
     --tw-scale-x: 97%;
     --tw-scale-y: 97%;
     --tw-scale-z: 97%;
     scale: var(--tw-scale-x) var(--tw-scale-y);
   }
-  .scale-97\! {
-    --tw-scale-x: 97% !important;
-    --tw-scale-y: 97% !important;
-    --tw-scale-z: 97% !important;
-    scale: var(--tw-scale-x) var(--tw-scale-y) !important;
-  }
   .scale-103 {
     --tw-scale-x: 103%;
     --tw-scale-y: 103%;
     --tw-scale-z: 103%;
-    scale: var(--tw-scale-x) var(--tw-scale-y);
-  }
-  .scale-110 {
-    --tw-scale-x: 110%;
-    --tw-scale-y: 110%;
-    --tw-scale-z: 110%;
     scale: var(--tw-scale-x) var(--tw-scale-y);
   }
   .resize {
@@ -626,14 +597,14 @@
   .bg-brand-dark {
     background-color: var(--color-brand-dark);
   }
-  .bg-brand-light {
-    background-color: var(--color-brand-light);
-  }
   .bg-chip {
     background-color: var(--color-chip);
   }
   .bg-field {
     background-color: var(--color-field);
+  }
+  .bg-red-400 {
+    background-color: var(--color-red-400);
   }
   .bg-white {
     background-color: var(--color-white);
@@ -757,9 +728,6 @@
     font-size: 13.5px;
     --tw-font-weight: var(--font-weight-normal);
     font-weight: var(--font-weight-normal);
-  }
-  .text-\[13px\] {
-    font-size: 13px;
   }
   .font-medium {
     --tw-font-weight: var(--font-weight-medium);
@@ -891,9 +859,6 @@
     .hover\:bg-field:hover {
       background-color: var(--color-field);
     }
-    .hover\:bg-red-500:hover {
-      background-color: var(--color-red-500);
-    }
     .hover\:text-ink-stronger:hover {
       color: var(--color-ink-stronger);
     }
@@ -949,6 +914,15 @@
   }
   .active\:text-ink-stronger:active {
     color: var(--color-ink-stronger);
+  }
+  .disabled\:scale-100:disabled {
+    --tw-scale-x: 100%;
+    --tw-scale-y: 100%;
+    --tw-scale-z: 100%;
+    scale: var(--tw-scale-x) var(--tw-scale-y);
+  }
+  .disabled\:bg-brand-disabled:disabled {
+    background-color: var(--color-brand-disabled);
   }
   .\[\&\:\:-webkit-search-cancel-button\]\:hidden::-webkit-search-cancel-button {
     display: none;

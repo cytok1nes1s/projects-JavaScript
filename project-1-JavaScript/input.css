@@ -51,6 +51,7 @@
     --color-brand-light: #ffdc55;   /* светлый жёлтый акцент */
     --color-brand: #ffd43b;         /* основной жёлтый акцент */
     --color-brand-dark: #f0bd18;    /* тёмный жёлтый акцент */ 
+    --color-brand-disabled: #e8d18a; /* неактивное состояние */
     --color-brand-ink: #2b2620;     /* текст на жёлтом */
 
     /* Текст и подписи */

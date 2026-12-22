@@ -5,20 +5,10 @@ let isItKeyboardNavigation = false; // Флаг клавиатурной нав�
 document.addEventListener('keydown', (event) => {
     if (event.key === 'Tab') {
         isItKeyboardNavigation = true;
-
-        // При навигации с клавиатуры убираем возможность фокуса кнопки, если пользователь ничего не ввел в поле ввода
-        if (!(inputField.value.trim())) {
-            inputCancelButton.setAttribute('disabled', '');
-        }
-        // А если пользователь что-либо ввел в поле, то кнопка снова становится доступной для клавиутурной навигации
-        else {
-            inputCancelButton.removeAttribute('disabled');
-        };
-        
     };
 });
 
-// События кнопки "Найти" при нажатии клавиши Enter 
+// Кнопка "Найти" при нажатии клавиши Enter 
 
 document.addEventListener('keydown', (event) => {
     if (event.key === 'Enter' && event.target.id === 'search-button') {
@@ -31,23 +21,28 @@ document.addEventListener('keyup', (event) => {
     if (event.key === 'Enter' && event.target.id === 'search-button') {
         event.target.classList.remove('scale-97', 'bg-brand-dark');
         event.target.classList.add('scale-103', 'hover:scale-103', 'focus:scale-103', 'focus-visible:bg-brand-light');
+        searchButton.disabled = true;
     };
 });
 
-// Убираем преезагрузку страницы браузером при отправке формы
+// При отправке формы
 
 let searchForm = document.querySelector('#search-form');
 
 searchForm.addEventListener('submit', (event) => {
     event.preventDefault();
+    inputField.value = '';
+    inputCancelButton.classList.remove('opacity-100');
+    inputCancelButton.classList.add('opacity-0', 'hidden');
 });
+
+// Если пользователь нажмет на поле ввода мышью после навигации к нему через Tab, обводка уберётся
 
 document.addEventListener('pointerdown', (event) => {
     isItKeyboardNavigation = false;
-    inputCancelButton.removeAttribute('disabled');
     let closestFocusableInput = event.target.closest('.focusable-input');
     if (closestFocusableInput) {
-        closestFocusableInput.classList.remove('ring-2', 'ring-brand'); // Если пользователь нажмет на поле ввода мышью после навигации к нему через Tab, обводка уберётся
+        closestFocusableInput.classList.remove('ring-2', 'ring-brand'); 
     };
 });
 
@@ -63,7 +58,7 @@ document.addEventListener('focusin', (event) => {
     // };
 });
 
-// Обработчик потери фокуса - отмена стилей обводки
+// Обработчик потери фокуса (всплывающий) - отмена стилей обводки
 
 document.addEventListener('focusout', (event) => {
     let closestFocusableInput = event.target.closest('.focusable-input');
@@ -76,23 +71,38 @@ document.addEventListener('focusout', (event) => {
 
 let inputField = document.querySelector('#search');
 let inputCancelButton = document.querySelector('#input-cancel-button');
+let searchButton = document.querySelector('#search-button');
 
 inputField.addEventListener('input', () => {
+    inputCancelButton.classList.add('opacity-100');
+    inputCancelButton.classList.remove('hidden', 'opacity-0');
     if (inputField.value.trim()) {
-        inputCancelButton.classList.remove('opacity-0');
-        inputCancelButton.classList.add('opacity-100');
+
+        // Применение disabled-стилей к кнопке
+
+        searchButton.disabled = false;
     } else {
+        searchButton.disabled = true;
+    };
+
+    // При полной очистке поля через Backspace убираем крестик
+
+    if (!(inputField.value)) {
         inputCancelButton.classList.remove('opacity-100');
-        inputCancelButton.classList.add('opacity-0');
+        inputCancelButton.classList.add('opacity-0', 'hidden');
     };
 });
 
+// При клике на крестик
+
 inputCancelButton.addEventListener('click', () => {
     inputCancelButton.classList.remove('opacity-100');
-    inputCancelButton.classList.add('opacity-0');
-    inputField.value = '';
+    inputCancelButton.classList.add('opacity-0', 'hidden');
     inputCancelButton.blur();
+    inputField.value = '';
+    searchButton.disabled = true;
 });
+
 
 
 
