@@ -45,14 +45,14 @@
 
     /* Основные цвета */
 
-    --color-page: #f4f4f7;          /* фон страницы */
-    --color-ink: #2b2e3a;           /* основной текст */
-    --color-ink-strong: #1f2230;    /* заголовки */
-    --color-brand-light: #ffdc55;   /* светлый жёлтый акцент */
-    --color-brand: #ffd43b;         /* основной жёлтый акцент */
-    --color-brand-dark: #f0bd18;    /* тёмный жёлтый акцент */ 
+    --color-page: #f4f4f7;           /* фон страницы */
+    --color-ink: #2b2e3a;            /* основной текст */
+    --color-ink-strong: #1f2230;     /* заголовки */
+    --color-brand-light: #ffdc55;    /* светлый жёлтый акцент */
+    --color-brand: #ffd43b;          /* основной жёлтый акцент */
+    --color-brand-dark: #f0bd18;     /* тёмный жёлтый акцент */ 
     --color-brand-disabled: #e8d18a; /* неактивное состояние */
-    --color-brand-ink: #2b2620;     /* текст на жёлтом */
+    --color-brand-ink: #2b2620;      /* текст на жёлтом */
 
     /* Текст и подписи */
 
@@ -64,17 +64,19 @@
 
     /* Поверхности и элементы */
 
-    --color-chip: #e5e6ec;          /* строка поиска и теги */
-    --color-field: #f0f0f4;         /* поля формы */
-    --color-line: #ececf1;          /* разделители */
+    --color-chip: #e5e6ec;               /* строка поиска и теги */
+    --color-chip-inside-search: #f0f1f5; /* Цвет тега внутри поля поиска */
+    --color-field: #f0f0f4;              /* поля формы */
+    --color-line: #ececf1;               /* разделители */
 
     /* Состояния взаимодействия */
 
-    --color-chip-hover: #D5D6DE;    /* наведение и фокус на тегах, фокус строки поиска */
+    --color-chip-hover: #D5D6DE;      /* наведение и фокус на тегах, фокус строки поиска */
+    --color-chip-active: #B5B8C3;     /* нажатие на тег */
     --color-chip-hover-soft: #DCDDE4; /* наведение на строку поиска без фокуса */
-    --color-icon-hover: #6F7483;    /* цвет иконки и подсказки при наведении */
-    --color-control-hover: #C5C7D1; /* наведение и фокус на кнопке очистки */
-    --color-control-active: #A5A8B5; /* нажатие на кнопку очистки */
+    --color-icon-hover: #6F7483;      /* цвет иконки и подсказки при наведении */
+    --color-control-hover: #C5C7D1;   /* наведение и фокус на кнопке очистки */
+    --color-control-active: #A5A8B5;  /* нажатие на кнопку очистки */
 
     /* Тени */
 
@@ -128,6 +130,10 @@
 
 @utility chip {
     @apply inline-flex h-8.5 items-center gap-2 rounded-full bg-chip px-3.5 text-sm font-normal text-ink-soft;
+}
+
+@utility chip-inside-search {
+    @apply inline-flex h-8.5 mr-auto shrink-0 items-center gap-2 rounded-full bg-chip-inside-search px-3.5 text-sm font-normal text-ink-soft;
 }
 
 /* Поле формы: рамка-обёртка, внутри лежит field-input. Подсветка при фокусе на любом вложенном элементе */

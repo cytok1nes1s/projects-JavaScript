@@ -142,10 +142,10 @@
             <h1 id="page-title" class="mb-6.5 text-center text-h1 text-ink-strong">Журнал учёбы</h1>
 
             <form id="search-form" role="search" class="flex gap-3">
-                <label class="flex h-13.5 flex-1 items-center gap-3 rounded-full bg-chip px-5 text-hint
+                <label id="search-form-label" class="flex h-13.5 flex-1 items-center gap-3 rounded-full bg-chip px-5 text-hint
                 transition-colors duration-300 ease-in-out delay-50 not-focus-within:hover:bg-chip-hover-soft focus-within:bg-chip-hover group focusable-input">
 
-                    <svg class="icon size-4.5 transition-colors ease-linear duration-300 group-hover:text-icon-hover group-focus-within:text-icon-hover"><use href="#i-search"/></svg>
+                    <svg id="search-icon" class="icon size-4.5 transition-colors ease-linear duration-300 group-hover:text-icon-hover group-focus-within:text-icon-hover"><use href="#i-search"/></svg>
 
                     <input id="search" name="query" type="search" autocomplete="off" class="[&::-webkit-search-cancel-button]:hidden w-full text-base text-ink outline-0 placeholder:text-hint duration-300 focus:placeholder:text-icon-hover" placeholder="Найдите нужную заметку за пару секунд">
 
@@ -159,10 +159,10 @@
             <div class="card mt-4.5 px-7 py-6">
                 <h2 class="mb-3.5 text-h3 text-ink-strong">Недавно искали</h2>
                 <ul id="recent-list" class="flex flex-wrap gap-2">
-                    <li><button type="button" class="chip hover:bg-chip-hover hover:scale-110 hover:text-ink-stronger active:text-ink-stronger transition-transform duration-50 ease-linear active:bg-control-hover focus:outline-none focus:bg-chip-hover focus:scale-110">Замыкания</button></li>
-                    <li><button type="button" class="chip hover:bg-chip-hover hover:scale-110 hover:text-ink-stronger active:text-ink-stronger transition-transform duration-50 ease-linear active:bg-control-hover focus:outline-none focus:bg-chip-hover focus:scale-110">Урок 11</button></li>
-                    <li><button type="button" class="chip hover:bg-chip-hover hover:scale-110 hover:text-ink-stronger active:text-ink-stronger transition-transform duration-50 ease-linear active:bg-control-hover focus:outline-none focus:bg-chip-hover focus:scale-110">hero</button></li>
-                    <li><button type="button" class="chip hover:bg-chip-hover hover:scale-110 hover:text-ink-stronger active:text-ink-stronger transition-transform duration-50 ease-linear active:bg-control-hover focus:outline-none focus:bg-chip-hover focus:scale-110">javascript</button></li>
+                    <li><button type="button" class="chip hover:bg-chip-hover hover:scale-110 hover:text-ink-stronger active:text-ink-stronger transition-transform duration-50 ease-linear active:bg-chip-active focus:outline-none focus:bg-chip-hover focus:scale-110">Замыкания</button></li>
+                    <li><button type="button" class="chip hover:bg-chip-hover hover:scale-110 hover:text-ink-stronger active:text-ink-stronger transition-transform duration-50 ease-linear active:bg-chip-active focus:outline-none focus:bg-chip-hover focus:scale-110">Урок 11</button></li>
+                    <li><button type="button" class="chip hover:bg-chip-hover hover:scale-110 hover:text-ink-stronger active:text-ink-stronger transition-transform duration-50 ease-linear active:bg-chip-active focus:outline-none focus:bg-chip-hover focus:scale-110">hero</button></li>
+                    <li><button type="button" class="chip hover:bg-chip-hover hover:scale-110 hover:text-ink-stronger active:text-ink-stronger transition-transform duration-50 ease-linear active:bg-chip-active focus:outline-none focus:bg-chip-hover focus:scale-110">javascript</button></li>
                 </ul>
             </div>
 

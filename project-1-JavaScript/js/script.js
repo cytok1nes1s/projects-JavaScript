@@ -53,9 +53,6 @@ document.addEventListener('focusin', (event) => {
     if (isItKeyboardNavigation && closestFocusableInput) {
         closestFocusableInput.classList.add('ring-2', 'ring-brand');
     };
-    // if (isItKeyboardNavigation === true && event.target.closest('.focusable-tag')) {
-    //      closestFocusableInput.classList.add('ring-2', 'ring-brand');
-    // };
 });
 
 // Обработчик потери фокуса (всплывающий) - отмена стилей обводки
@@ -74,6 +71,12 @@ let inputCancelButton = document.querySelector('#input-cancel-button');
 let searchButton = document.querySelector('#search-button');
 
 inputField.addEventListener('input', () => {
+    updateSearchControls();
+});
+
+// Функция отображения и скрытия крестика в зависимости от введенного пользователем текста
+
+function updateSearchControls() {
     inputCancelButton.classList.add('opacity-100');
     inputCancelButton.classList.remove('hidden', 'opacity-0');
     if (inputField.value.trim()) {
@@ -91,7 +94,7 @@ inputField.addEventListener('input', () => {
         inputCancelButton.classList.remove('opacity-100');
         inputCancelButton.classList.add('opacity-0', 'hidden');
     };
-});
+};
 
 // При клике на крестик
 
@@ -101,7 +104,54 @@ inputCancelButton.addEventListener('click', () => {
     inputCancelButton.blur();
     inputField.value = '';
     searchButton.disabled = true;
+    
+    // Исчезновение тега по нажатию на крестик
+
+    if (searchFormLabel.contains(selectedTag)) {
+        selectedTag.remove();
+        inputField.classList.remove('hidden');
+        recentList.prepend(closestChip);
+    };
 });
+
+// Встраивание нажатого пользователем тега в поле поиска
+
+let searchFormLabel = document.querySelector('#search-form-label');
+let selectedTag = document.createElement('button');
+let recentList = document.querySelector('#recent-list');
+let closestChip;
+
+recentList.addEventListener('click', (event) => {
+    closestChip = event.target.closest('.chip');
+    let searchIcon = document.querySelector('#search-icon');
+    if (closestChip === null) {
+        return;
+    } else {
+        if (searchFormLabel.contains(selectedTag)) { 
+            // Если уже есть тег в поле поиска
+             
+        } else {
+            // Добавление тега внутрь поля поиска
+
+            selectedTag.classList.add('chip-inside-search');
+            selectedTag.textContent = closestChip.textContent;
+            searchIcon.after(selectedTag);
+            inputField.value = selectedTag.textContent;
+
+            // Появление крестика, скрытие поля ввода для отмены взаимодействия с ним, отмена фокуса по тегу
+
+            updateSearchControls();
+            inputField.classList.add('hidden');
+            selectedTag.disabled = true;
+
+            // Удаление тега из списка
+
+            closestChip.remove();
+        };
+    };
+});
+
+
 
 
 
