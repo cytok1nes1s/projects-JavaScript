@@ -119,7 +119,8 @@ inputCancelButton.addEventListener('click', () => {
 let searchFormLabel = document.querySelector('#search-form-label');
 let selectedTag = document.createElement('button');
 let recentList = document.querySelector('#recent-list');
-let closestChip;
+let closestChip; // Сохранение тега, который нажал пользователь
+let savedTag; // Сохранение предыдущего тега в поле ввода
 
 recentList.addEventListener('click', (event) => {
     closestChip = event.target.closest('.chip');
@@ -127,29 +128,39 @@ recentList.addEventListener('click', (event) => {
     if (closestChip === null) {
         return;
     } else {
-        if (searchFormLabel.contains(selectedTag)) { 
-            // Если уже есть тег в поле поиска
-             
-        } else {
-            // Добавление тега внутрь поля поиска
-
-            selectedTag.classList.add('chip-inside-search');
-            selectedTag.textContent = closestChip.textContent;
-            searchIcon.after(selectedTag);
-            inputField.value = selectedTag.textContent;
-
-            // Появление крестика, скрытие поля ввода для отмены взаимодействия с ним, отмена фокуса по тегу
-
-            updateSearchControls();
-            inputField.classList.add('hidden');
-            selectedTag.disabled = true;
-
-            // Удаление тега из списка
-
-            closestChip.remove();
+        if (savedTag) { 
+            // Если уже есть тег в поле поиска - возвращаем его
+            
+            let tagWrap = document.createElement('li');
+            tagWrap.classList.add('tag-wrap');
+            tagWrap.append(savedTag);
+            recentList.append(tagWrap);
+            savedTag.classList.remove('opacity-0');
+            savedTag.classList.add('opacity-100');
         };
+        // Добавление тега внутрь поля поиска
+
+        selectedTag.classList.add('chip-inside-search');
+        selectedTag.textContent = closestChip.textContent;
+        searchIcon.after(selectedTag);
+        inputField.value = selectedTag.textContent;
+        
+        savedTag = closestChip;
+
+        // Появление крестика, скрытие поля ввода для отмены взаимодействия с ним, отмена фокуса по тегу
+
+        updateSearchControls();
+        inputField.classList.add('hidden');
+        selectedTag.disabled = true;
+
+        // Удаление обертки и тега из списка
+        
+        closestChip.closest('.tag-wrap').remove();
     };
 });
+
+
+
 
 
 
