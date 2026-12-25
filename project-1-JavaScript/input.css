@@ -133,7 +133,7 @@
 }
 
 @utility chip-inside-search {
-    @apply inline-flex h-8.5 mr-auto shrink-0 items-center gap-2 rounded-full bg-chip-inside-search px-3.5 text-sm font-normal text-ink-soft;
+    @apply inline-flex h-8.5 mr-auto shrink-0 items-center gap-2 rounded-full bg-chip-inside-search px-3.5 text-sm font-normal text-ink-soft opacity-0 transition-opacity duration-500;
 }
 
 /* Поле формы: рамка-обёртка, внутри лежит field-input. Подсветка при фокусе на любом вложенном элементе */

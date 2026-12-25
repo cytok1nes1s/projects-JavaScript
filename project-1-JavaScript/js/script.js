@@ -34,6 +34,15 @@ searchForm.addEventListener('submit', (event) => {
     inputField.value = '';
     inputCancelButton.classList.remove('opacity-100');
     inputCancelButton.classList.add('opacity-0', 'hidden');
+    searchButton.disabled = true;
+
+    // Если в поле поиска есть тег
+
+    if (searchFormLabel.contains(selectedTag)) {
+        returnTagToList();
+        selectedTag.remove();
+        inputField.classList.remove('hidden');
+    };
 });
 
 // Если пользователь нажмет на поле ввода мышью после навигации к нему через Tab, обводка уберётся
@@ -110,7 +119,7 @@ inputCancelButton.addEventListener('click', () => {
     if (searchFormLabel.contains(selectedTag)) {
         selectedTag.remove();
         inputField.classList.remove('hidden');
-        recentList.prepend(closestChip);
+        returnTagToList();
     };
 });
 
@@ -120,7 +129,17 @@ let searchFormLabel = document.querySelector('#search-form-label');
 let selectedTag = document.createElement('button');
 let recentList = document.querySelector('#recent-list');
 let closestChip; // Сохранение тега, который нажал пользователь
-let savedTag; // Сохранение предыдущего тега в поле ввода
+let savedListElement; // Сохранение обертки тега и самого тега
+
+function returnTagToList() {
+    recentList.append(savedListElement);
+    const tagToReturn = savedListElement; // Создание временной переменной для работы колбэка следующей функции анимации
+    requestAnimationFrame(() => {
+        tagToReturn.classList.remove('opacity-0');
+        tagToReturn.classList.add('opacity-100');
+    });
+    savedListElement = null;
+};
 
 recentList.addEventListener('click', (event) => {
     closestChip = event.target.closest('.chip');
@@ -128,24 +147,26 @@ recentList.addEventListener('click', (event) => {
     if (closestChip === null) {
         return;
     } else {
-        if (savedTag) { 
+        if (savedListElement) { 
             // Если уже есть тег в поле поиска - возвращаем его
             
-            let tagWrap = document.createElement('li');
-            tagWrap.classList.add('tag-wrap');
-            tagWrap.append(savedTag);
-            recentList.append(tagWrap);
-            savedTag.classList.remove('opacity-0');
-            savedTag.classList.add('opacity-100');
+                returnTagToList();
         };
-        // Добавление тега внутрь поля поиска
+        // Создание тега для наполнения поля поиска и добавление его внутрь
 
         selectedTag.classList.add('chip-inside-search');
+        if (selectedTag.classList.contains('opacity-100')) {
+            selectedTag.classList.remove('opacity-100');
+        };
         selectedTag.textContent = closestChip.textContent;
         searchIcon.after(selectedTag);
+        requestAnimationFrame(() => {
+            selectedTag.classList.remove('opacity-0')
+            selectedTag.classList.add('opacity-100');
+        });
         inputField.value = selectedTag.textContent;
         
-        savedTag = closestChip;
+        savedListElement = closestChip.closest('.tag-wrap');
 
         // Появление крестика, скрытие поля ввода для отмены взаимодействия с ним, отмена фокуса по тегу
 
@@ -155,7 +176,9 @@ recentList.addEventListener('click', (event) => {
 
         // Удаление обертки и тега из списка
         
-        closestChip.closest('.tag-wrap').remove();
+        savedListElement.classList.remove('opacity-100');
+        savedListElement.classList.add('opacity-0');
+        savedListElement.remove();
     };
 });
 
