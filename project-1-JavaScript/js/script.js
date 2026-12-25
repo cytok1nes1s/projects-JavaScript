@@ -182,6 +182,27 @@ recentList.addEventListener('click', (event) => {
     };
 });
 
+// Состояния для меню опций в карточке заметки
+
+let optionsButton = document.querySelector('#options-button');
+let optionsMenu = document.querySelector('#options-menu');
+
+optionsButton.addEventListener('pointerdown', (event) => {
+    document.addEventListener('click', (event) => {
+        if (!(event.target.closest('#options-button'))) {
+            console.log('good', event.target)
+        } else {
+            console.log('bad', event.target)
+        };
+    });
+    // if (event.target.closest('#options-button') && optionsMenu.classList.contains('hidden')) {
+    //     optionsMenu.classList.remove('hidden'); // Открытие меню опций
+    // } else {
+    //     optionsMenu.classList.add('hidden');
+    // };
+});
+
+
 
 
 

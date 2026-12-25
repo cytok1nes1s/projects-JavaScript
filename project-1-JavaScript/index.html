@@ -159,11 +159,11 @@
             <div class="card mt-4.5 px-7 py-6">
                 <h2 class="mb-3.5 text-h3 text-ink-strong">Недавно искали</h2>
                 <ul id="recent-list" class="flex flex-wrap gap-2">
-                    <li class="tag-wrap transition-opacity duration-300"><button type="button" class="chip hover:bg-chip-hover hover:scale-110 hover:text-ink-stronger active:text-ink-stronger transition duration-75 ease-linear active:bg-chip-active focus:outline-none focus:bg-chip-hover focus:scale-110">Замыкания</button></li>
-                    <li class="tag-wrap transition-opacity duration-300"><button type="button" class="chip hover:bg-chip-hover hover:scale-110 hover:text-ink-stronger active:text-ink-stronger transition duration-75 ease-linear active:bg-chip-active focus:outline-none focus:bg-chip-hover focus:scale-110">Урок 11</button></li>
-                    <li class="tag-wrap transition-opacity duration-300"><button type="button" class="chip hover:bg-chip-hover hover:scale-110 hover:text-ink-stronger active:text-ink-stronger transition duration-75 ease-linear active:bg-chip-active focus:outline-none focus:bg-chip-hover focus:scale-110">hero</button></li>
-                    <li class="tag-wrap transition-opacity duration-300"><button type="button" class="chip hover:bg-chip-hover hover:scale-110 hover:text-ink-stronger active:text-ink-stronger transition duration-75 ease-linear active:bg-chip-active focus:outline-none focus:bg-chip-hover focus:scale-110">javascript</button></li>
-                    <li class="tag-wrap transition-opacity duration-300"><button type="button" class="chip hover:bg-chip-hover hover:scale-110 hover:text-ink-stronger active:text-ink-stronger transition duration-75 ease-linear active:bg-chip-active focus:outline-none focus:bg-chip-hover focus:scale-110">Асинхронность</button></li>
+                    <li class="tag-wrap transition-opacity duration-300 ease-out"><button type="button" class="chip hover:bg-chip-hover hover:scale-110 hover:text-ink-stronger active:text-ink-stronger transition duration-75 ease-linear active:bg-chip-active focus:outline-none focus:bg-chip-hover focus:scale-110">Замыкания</button></li>
+                    <li class="tag-wrap transition-opacity duration-300 ease-out"><button type="button" class="chip hover:bg-chip-hover hover:scale-110 hover:text-ink-stronger active:text-ink-stronger transition duration-75 ease-linear active:bg-chip-active focus:outline-none focus:bg-chip-hover focus:scale-110">Урок 11</button></li>
+                    <li class="tag-wrap transition-opacity duration-300 ease-out"><button type="button" class="chip hover:bg-chip-hover hover:scale-110 hover:text-ink-stronger active:text-ink-stronger transition duration-75 ease-linear active:bg-chip-active focus:outline-none focus:bg-chip-hover focus:scale-110">hero</button></li>
+                    <li class="tag-wrap transition-opacity duration-300 ease-out"><button type="button" class="chip hover:bg-chip-hover hover:scale-110 hover:text-ink-stronger active:text-ink-stronger transition duration-75 ease-linear active:bg-chip-active focus:outline-none focus:bg-chip-hover focus:scale-110">javascript</button></li>
+                    <li class="tag-wrap transition-opacity duration-300 ease-out"><button type="button" class="chip hover:bg-chip-hover hover:scale-110 hover:text-ink-stronger active:text-ink-stronger transition duration-75 ease-linear active:bg-chip-active focus:outline-none focus:bg-chip-hover focus:scale-110">Асинхронность</button></li>
                 </ul>
             </div>
 
@@ -186,10 +186,12 @@
                         <!-- Меню заметки: relative нужен, чтобы выпадающее меню (absolute) отсчитывалось от этой кнопки.
                              Меню скрыто атрибутом hidden. Чтобы сравнить с макетом, временно удалите hidden -->
                         <div class="relative ml-auto">
-                            <button type="button" id="note-menu-button" aria-haspopup="menu" aria-label="Меню заметки" class="grid size-8.5 place-items-center rounded-full bg-field text-ink">
-                                <svg class="icon size-4.5"><use href="#i-dots"/></svg>
+                            <button type="button" id="options-button" aria-haspopup="menu" aria-label="Меню заметки" class="relative grid size-8.5 place-items-center rounded-full text-options-button hover:text-options-button-hover transition ease-out duration-100 
+                            before:content-[''] before:z-0 before:absolute before:inset-0 before:rounded-full before:scale-0 hover:before:bg-field hover:before:scale-100 before:transition-transform before:duration-300 before:ease-out
+                            after:content-[''] after:z-1 after:absolute after:inset-0 after:rounded-full after:scale-0 after:transition-transform after:duration-200 after:ease-out active:after:scale-100 active:after:bg-options-button-active"> 
+                                <svg class="icon size-5 z-10"><use href="#i-dots"/></svg>
                             </button>
-                            <div id="note-menu" hidden class="absolute top-10 right-0 z-10 w-53.5 rounded-2xl bg-white p-1.5 shadow-pop">
+                            <div id="options-menu" class="hidden absolute top-10 right-0 z-10 w-53.5 rounded-2xl bg-white p-1.5 shadow-pop">
                                 <button type="button" class="flex h-10.5 w-full items-center gap-3 rounded-[10px] px-3.5 text-left hover:bg-field">
                                     <svg class="icon size-4.5"><use href="#i-pencil"/></svg>Редактировать
                                 </button>
